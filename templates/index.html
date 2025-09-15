@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>TextRank Summarizer</title>
+</head>
+<body>
+  <h1>TextRank Summarizer</h1>
+  <form id="summarizeForm">
+    <textarea id="text" rows="6" cols="60" placeholder="Nhập văn bản tại đây..."></textarea><br>
+    <input type="number" id="num_sentences" value="3" min="1" />
+    <button type="submit">Tóm tắt</button>
+  </form>
+  <h3>Kết quả:</h3>
+  <div id="summary"></div>
+
+  <script>
+    document.getElementById("summarizeForm").onsubmit = async function(e) {
+      e.preventDefault();
+      let text = document.getElementById("text").value;
+      let num_sentences = document.getElementById("num_sentences").value;
+
+      let res = await fetch("/summarize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, num_sentences })
+      });
+
+      let data = await res.json();
+      document.getElementById("summary").innerText = data.summary || data.error;
+    }
+  </script>
+</body>
+</html>
